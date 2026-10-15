@@ -1,5 +1,11 @@
 @layer reset, base, components, utilities;
 
+#schedule {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space);
+}
+
 @layer reset {
   *,
   *::before,
@@ -18,15 +24,13 @@
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
 
     --space: 1rem;
 
-    --color-bg: light-dark(oklch(98% 0.01 255), oklch(20% 0.02 255));
-
-    --color-text: light-dark(oklch(25% 0.02 255), oklch(94% 0.01 255));
-
-    --color-accent: light-dark(oklch(45% 0.18 255), oklch(75% 0.12 255));
+    --color-bg: oklch(98% 0.01 255);
+    --color-text: oklch(25% 0.02 255);
+    --color-accent: oklch(40% 0.16 255);
 
     --color-surface: color-mix(
       in oklch,
@@ -34,9 +38,9 @@
       var(--color-accent)
     );
 
-    --color-border: color-mix(in oklch, var(--color-text) 55%, var(--color-bg));
+    --color-border: color-mix(in oklch, var(--color-text) 30%, var(--color-bg));
 
-    --color-muted: color-mix(in oklch, var(--color-text) 65%, var(--color-bg));
+    --color-muted: oklch(40% 0.02 255);
   }
 
   body {
@@ -49,43 +53,73 @@
 
   input,
   textarea,
-  button {
+  button,
+  select {
     font: inherit;
   }
 }
 
 @layer components {
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space);
+    padding-block-end: var(--space);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  nav ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  /* Current navigation link */
+  a[aria-current="location"] {
+    color: var(--color-accent);
+    font-weight: bold;
+  }
+
+  /* Main content */
   main {
     max-inline-size: 1000px;
     margin-inline: auto;
     padding-block: var(--space);
   }
 
+  /* Form spacing */
   form p {
     margin-block: 0.5rem 1rem;
   }
 
-  :where(nav ul li) a {
-    color: var(--color-accent);
-  }
-
-  .nav-link {
-    color: rgb(27, 18, 90);
-  }
-
-  a[aria-current="location"] {
-    color: rgb(27, 18, 90);
-  }
-
+  /* General links */
   a {
     color: var(--color-accent);
   }
 
+  /* Headings */
   h1,
   h2 {
     color: var(--color-text);
   }
 
+  /* Skip link */
   .skip-link {
     color: var(--color-accent);
   }
@@ -93,22 +127,95 @@
   /* SVG icons */
   svg {
     color: var(--color-accent);
+    fill: currentColor;
   }
 
   /* Submit button */
   button {
-    color: var(--color-bg);
-    background: var(--color-accent);
+    color: white;
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
   }
 
-  /* Button hover */
   button:hover {
-    background: color-mix(in oklch, var(--color-accent), black 15%);
+    background-color: color-mix(in oklch, var(--color-accent), black 15%);
+  }
+
+  input,
+  textarea,
+  select {
+    max-inline-size: 100%;
+    padding: 0.4rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    color: var(--color-text);
   }
 }
 
+/* =========================
+   UTILITIES LAYER
+========================= */
 @layer utilities {
   .text-muted {
     color: var(--color-muted);
   }
+
+  .span-all {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 600px) {
+  header {
+    align-items: flex-start;
+  }
+
+  nav ul {
+    gap: 0.75rem;
+  }
+}
+
+figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space);
+  flex-wrap: wrap;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space);
+}
+
+form fieldset,
+form .message {
+  grid-column: 1 / -1;
+}
+
+form > p:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  #schedule,
+  form {
+    grid-template-columns: 1fr;
+  }
+}
+
+#schedule tbody tr.selected {
+  background-color: var(--color-surface);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+#schedule tbody tr.selected td {
+  font-weight: 600;
 }
