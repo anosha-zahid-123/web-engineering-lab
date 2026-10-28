@@ -1,35 +1,31 @@
 import { delay, makeCounter } from "./utils.js";
 
-const nextConfirmation = makeCounter();
+const counter = makeCounter();
 
-document.addEventListener("click", async (event) => {
+document.addEventListener("click", async function (event) {
   const button = event.target.closest("button[data-day]");
 
   if (!button) return;
+  if (button.disabled) return;
 
-  const row = button.closest("tr");
-  if (!row) return;
-
-  const status = document.querySelector("#booking-status");
-  if (!status) return;
-
-  row.classList.toggle("selected");
-
-  const isBooked = row.classList.contains("selected");
-
-  button.textContent = isBooked ? "Booked" : "Book";
-
-  const bookedRows = document.querySelectorAll(
-    "#schedule tbody tr.selected",
-  ).length;
-
-  const confirmationNumber = nextConfirmation();
-
-  status.textContent = "Processing your request...";
+  button.disabled = true;
+  button.textContent = "Please wait...";
 
   await delay(1000);
 
-  status.textContent = isBooked
-    ? `Confirmation #${confirmationNumber}: ${button.dataset.day} selected. Total booked rows: ${bookedRows}.`
-    : `Confirmation #${confirmationNumber}: ${button.dataset.day} deselected. Total booked rows: ${bookedRows}.`;
+  const day = button.dataset.day;
+  const row = button.closest("tr");
+
+  row.classList.toggle("selected");
+
+  const isSelected = row.classList.contains("selected");
+
+  button.textContent = isSelected ? "Cancel" : "Book";
+  button.disabled = false;
+
+  const number = counter();
+  const status = document.querySelector("#booking-status");
+
+  status.textContent =
+    number + ". " + day + (isSelected ? " booked." : " unbooked.");
 });
