@@ -23,6 +23,7 @@
     --color-bg: oklch(98% 0.01 255);
     --color-text: oklch(25% 0.02 255);
     --color-accent: oklch(40% 0.16 255);
+    --color-error: light-dark(oklch(45% 0.2 25), oklch(75% 0.15 25));
 
     --color-surface: color-mix(
       in oklch,
@@ -224,4 +225,13 @@
   nav ul {
     gap: 0.75rem;
   }
+}
+.error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+input[aria-invalid="true"] {
+  border: 2px solid var(--color-error);
+  outline-color: var(--color-error);
 }

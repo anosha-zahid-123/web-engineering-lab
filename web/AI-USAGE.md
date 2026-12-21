@@ -5,3 +5,24 @@ debug errors, and learn about Server Components,
 Client Components, and Server Actions.
 
 All code was reviewed and tested during the lab.
+
+# AI Usage – Lab 08
+
+AI assistance was used during this lab for:
+
+1. Understanding REST API design and JSON responses.
+2. Implementing GET and POST API routes.
+3. Adding offset and cursor-based pagination.
+4. Implementing input validation and error handling.
+5. Implementing Idempotency-Key handling to prevent duplicate feedback.
+6. Troubleshooting API requests and testing expected HTTP status codes.
+7. Preparing API testing documentation.
+
+All generated code was reviewed, tested, and adapted for the lab requirements.
+
+## Testing
+
+- GET API tested successfully.
+- POST API validation tested.
+- Idempotency replay and conflict behavior tested.
+- Lab 7 feedback page compatibility checked.

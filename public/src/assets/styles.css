@@ -1,0 +1,237 @@
+@layer reset, base, components, utilities;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  p,
+  figure {
+    margin: 0;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --space: 1rem;
+    --color-bg: oklch(98% 0.01 255);
+    --color-text: oklch(25% 0.02 255);
+    --color-accent: oklch(40% 0.16 255);
+    --color-error: light-dark(oklch(45% 0.2 25), oklch(75% 0.15 25));
+
+    --color-surface: color-mix(
+      in oklch,
+      var(--color-bg) 92%,
+      var(--color-accent)
+    );
+
+    --color-border: color-mix(in oklch, var(--color-text) 30%, var(--color-bg));
+
+    --color-muted: oklch(40% 0.02 255);
+  }
+
+  body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    padding: var(--space);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  input,
+  textarea,
+  button,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space);
+    padding-block-end: var(--space);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a,
+  a {
+    color: var(--color-accent);
+  }
+
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  a[aria-current="location"] {
+    font-weight: bold;
+  }
+
+  main {
+    max-inline-size: 1000px;
+    margin-inline: auto;
+    padding-block: var(--space);
+  }
+
+  #schedule {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space);
+  }
+
+  #schedule table {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  #schedule th,
+  #schedule td {
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    text-align: start;
+  }
+
+  #schedule tr.selected {
+    background-color: var(--color-surface);
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  figure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space);
+    flex-wrap: wrap;
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space);
+  }
+
+  form p {
+    margin-block: 0.5rem 1rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  fieldset {
+    border: 1px solid var(--color-border);
+    padding: var(--space);
+  }
+
+  .radio {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: 0.5rem;
+  }
+
+  input,
+  textarea,
+  select {
+    max-inline-size: 100%;
+    width: 100%;
+    padding: 0.4rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  input[type="radio"] {
+    width: auto;
+  }
+
+  .skip-link {
+    color: var(--color-accent);
+  }
+
+  svg {
+    color: var(--color-accent);
+  }
+
+  button {
+    color: white;
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: color-mix(in oklch, var(--color-accent), black 15%);
+  }
+
+  #booking-status {
+    padding-block: 0.5rem;
+  }
+
+  footer {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space);
+  }
+}
+
+@layer utilities {
+  .text-muted {
+    color: var(--color-muted);
+  }
+
+  .span-all {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  #schedule,
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    align-items: flex-start;
+  }
+
+  nav ul {
+    gap: 0.75rem;
+  }
+}
+.error {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+input[aria-invalid="true"] {
+  border: 2px solid var(--color-error);
+  outline-color: var(--color-error);
+}

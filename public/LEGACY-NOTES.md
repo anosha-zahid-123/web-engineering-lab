@@ -64,5 +64,3 @@ The old script uses var to declare variables. Modern JavaScript generally uses c
 The script uses $.trim() to remove extra spaces. Modern JavaScript can use the built-in string method trim(), such as nameInput.value.trim().
 
 ### 3. Using indexOf()
-
-The script uses email.indexOf("@") to check whether the email contains @. Modern JavaScript can use email.includes("@"), which is easier to read.
