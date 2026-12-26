@@ -26,3 +26,9 @@ All generated code was reviewed, tested, and adapted for the lab requirements.
 - POST API validation tested.
 - Idempotency replay and conflict behavior tested.
 - Lab 7 feedback page compatibility checked.
+
+## Lab 09 – Task 6
+
+AI assistance was used to understand and implement the N+1 query comparison, optimize slot fetching using Drizzle ORM relations, and display available seats on the Office Hours page.
+
+The implementation and output were tested locally.
