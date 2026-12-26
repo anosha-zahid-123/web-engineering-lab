@@ -38,6 +38,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   Feedback
                 </Link>
               </li>
+
+              <li>
+                <Link href="/register" className="nav-link">
+                  Register
+                </Link>
+              </li>
+
+              <li>
+                <Link href="/account" className="nav-link">
+                  My Account
+                </Link>
+              </li>
             </ul>
           </nav>
         </header>

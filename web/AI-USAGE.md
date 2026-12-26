@@ -32,3 +32,9 @@ All generated code was reviewed, tested, and adapted for the lab requirements.
 AI assistance was used to understand and implement the N+1 query comparison, optimize slot fetching using Drizzle ORM relations, and display available seats on the Office Hours page.
 
 The implementation and output were tested locally.
+
+## Lab 10 – Authentication
+
+AI assistance: ChatGPT helped me understand password hashing, sessions, cookies, JWTs, OAuth, and passkeys. It also guided me through implementing and debugging the authentication features.
+
+Verification: I tested user registration, login, the private account page, logout, and session cookie behavior. I also ran the JWT demonstration script.
